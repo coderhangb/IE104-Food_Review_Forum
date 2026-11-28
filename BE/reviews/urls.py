@@ -14,6 +14,11 @@ router.register("hinh-anh", views.HinhAnhViewSet, basename="hinh-anh")
 router.register("binh-luan", views.BinhLuanViewSet, basename="binh-luan")
 router.register("luot-thich", views.LuotThichViewSet, basename="luot-thich")
 router.register("quan-yeu-thich", views.QuanYeuThichViewSet, basename="quan-yeu-thich")
+router.register(
+    "bai-review-yeu-thich",
+    views.BaiReviewYeuThichViewSet,
+    basename="bai-review-yeu-thich",
+)
 router.register("theo-doi", views.TheoDoiViewSet, basename="theo-doi")
 router.register("bao-cao", views.BaoCaoViewSet, basename="bao-cao")
 

@@ -369,6 +369,15 @@ class BinhLuan(models.Model):
         related_name="binh_luan",
         verbose_name="Người bình luận",
     )
+    tra_loi = models.ForeignKey(
+        "self",
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name="cac_tra_loi",
+        verbose_name="Trả lời bình luận",
+        help_text="Để trống nếu là bình luận gốc; chọn bình luận muốn trả lời nếu là câu trả lời.",
+    )
     noi_dung = models.TextField("Nội dung bình luận")
     luot_thich = models.PositiveIntegerField("Lượt thích", default=0)
     ngay_tao = models.DateTimeField("Ngày tạo", auto_now_add=True)
@@ -413,6 +422,37 @@ class LuotThich(models.Model):
         return f'{self.nguoi_dung} thích "{self.bai_review.tieu_de}"'
 
 
+class LuotThichBinhLuan(models.Model):
+
+    nguoi_dung = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="luot_thich_binh_luan",
+        verbose_name="Người dùng",
+    )
+    binh_luan = models.ForeignKey(
+        BinhLuan,
+        on_delete=models.CASCADE,
+        related_name="danh_sach_luot_thich",
+        verbose_name="Bình luận",
+    )
+    ngay_tao = models.DateTimeField("Ngày thích", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Lượt thích bình luận"
+        verbose_name_plural = "Lượt thích bình luận"
+        ordering = ["-ngay_tao"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["nguoi_dung", "binh_luan"],
+                name="uniq_luot_thich_binh_luan",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.nguoi_dung} thích bình luận #{self.binh_luan_id}"
+
+
 class QuanYeuThich(models.Model):
 
     nguoi_dung = models.ForeignKey(
@@ -442,6 +482,37 @@ class QuanYeuThich(models.Model):
 
     def __str__(self):
         return f"{self.nguoi_dung} yêu thích {self.nha_hang.ten_quan}"
+
+
+class BaiReviewYeuThich(models.Model):
+
+    nguoi_dung = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="bai_review_yeu_thich",
+        verbose_name="Người dùng",
+    )
+    bai_review = models.ForeignKey(
+        BaiReview,
+        on_delete=models.CASCADE,
+        related_name="danh_sach_yeu_thich",
+        verbose_name="Bài review",
+    )
+    ngay_tao = models.DateTimeField("Ngày lưu", auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Bài review đã lưu"
+        verbose_name_plural = "Bài review đã lưu"
+        ordering = ["-ngay_tao"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["nguoi_dung", "bai_review"],
+                name="uniq_bai_review_yeu_thich",
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.nguoi_dung} lưu bài "{self.bai_review.tieu_de}"'
 
 
 class TheoDoi(models.Model):

@@ -1,4 +1,5 @@
-from django.db.models import Q
+from django.db import transaction
+from django.db.models import F, Q
 from rest_framework.decorators import action
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.permissions import SAFE_METHODS, AllowAny
@@ -23,11 +24,13 @@ from rest_framework.views import APIView
 
 from .models import (
     BaiReview,
+    BaiReviewYeuThich,
     BaoCao,
     BinhLuan,
     ChamDiem,
     HinhAnh,
     LuotThich,
+    LuotThichBinhLuan,
     NguoiDung,
     NhaHang,
     QuanYeuThich,
@@ -36,6 +39,7 @@ from .models import (
 )
 from .serializers import (
     BaiReviewSerializer,
+    BaiReviewYeuThichSerializer,
     BaoCaoSerializer,
     BinhLuanSerializer,
     ChamDiemSerializer,
@@ -279,7 +283,11 @@ class HinhAnhViewSet(viewsets.ModelViewSet):
 
 class BinhLuanViewSet(viewsets.ModelViewSet):
 
-    queryset = BinhLuan.objects.select_related("nguoi_dung", "bai_review")
+    queryset = BinhLuan.objects.select_related(
+        "nguoi_dung",
+        "bai_review",
+        "tra_loi__nguoi_dung",
+    ).prefetch_related("danh_sach_luot_thich")
     serializer_class = BinhLuanSerializer
     permission_classes = [ChuSoHuuHoacQuanTri]
 
@@ -297,6 +305,35 @@ class BinhLuanViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(nguoi_dung=self.request.user)
+
+    @action(
+        detail=True,
+        methods=["post"],
+        permission_classes=[IsAuthenticated],
+    )
+    def thich(self, request, pk=None):
+        binh_luan = self.get_object()
+
+        with transaction.atomic():
+            luot, vua_tao = LuotThichBinhLuan.objects.get_or_create(
+                nguoi_dung=request.user,
+                binh_luan=binh_luan,
+            )
+
+            if vua_tao:
+                BinhLuan.objects.filter(pk=binh_luan.pk).update(
+                    luot_thich=F("luot_thich") + 1
+                )
+            else:
+                luot.delete()
+                BinhLuan.objects.filter(
+                    pk=binh_luan.pk,
+                    luot_thich__gt=0,
+                ).update(luot_thich=F("luot_thich") - 1)
+
+        binh_luan = self.get_queryset().get(pk=binh_luan.pk)
+
+        return Response(self.get_serializer(binh_luan).data)
 
 
 class LuotThichViewSet(viewsets.ModelViewSet):
@@ -345,6 +382,42 @@ class QuanYeuThichViewSet(viewsets.ModelViewSet):
         nguoi_dung_id = self.request.query_params.get("nguoi_dung")
         if nguoi_dung_id:
             queryset = queryset.filter(nguoi_dung_id=nguoi_dung_id)
+
+        return queryset
+
+    def perform_create(self, serializer):
+        serializer.save(nguoi_dung=self.request.user)
+
+
+class BaiReviewYeuThichViewSet(viewsets.ModelViewSet):
+
+    queryset = BaiReviewYeuThich.objects.select_related(
+        "nguoi_dung",
+        "bai_review__nguoi_dung",
+        "bai_review__nha_hang",
+    ).prefetch_related(
+        "bai_review__the_mon_an",
+        "bai_review__hinh_anh",
+        "bai_review__binh_luan",
+        "bai_review__danh_sach_luot_thich",
+        "bai_review__danh_sach_cham_diem__nguoi_dung",
+    )
+    serializer_class = BaiReviewYeuThichSerializer
+    permission_classes = [ChuSoHuuHoacQuanTri]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        user = self.request.user
+
+        if not la_quan_tri(user):
+            if user.is_authenticated:
+                queryset = queryset.filter(nguoi_dung=user)
+            else:
+                return queryset.none()
+
+        bai_review_id = self.request.query_params.get("bai_review")
+        if bai_review_id:
+            queryset = queryset.filter(bai_review_id=bai_review_id)
 
         return queryset
 

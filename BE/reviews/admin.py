@@ -3,11 +3,13 @@ from django.contrib.auth.admin import UserAdmin
 
 from .models import (
     BaiReview,
+    BaiReviewYeuThich,
     BaoCao,
     BinhLuan,
     ChamDiem,
     HinhAnh,
     LuotThich,
+    LuotThichBinhLuan,
     NguoiDung,
     NhaHang,
     QuanYeuThich,
@@ -188,7 +190,14 @@ class HinhAnhAdmin(admin.ModelAdmin):
 
 @admin.register(BinhLuan)
 class BinhLuanAdmin(admin.ModelAdmin):
-    list_display = ["nguoi_dung", "bai_review", "noi_dung", "luot_thich", "ngay_tao"]
+    list_display = [
+        "nguoi_dung",
+        "bai_review",
+        "noi_dung",
+        "tra_loi",
+        "luot_thich",
+        "ngay_tao",
+    ]
     list_filter = ["ngay_tao"]
     search_fields = ["noi_dung", "nguoi_dung__username", "bai_review__tieu_de"]
 
@@ -199,10 +208,22 @@ class LuotThichAdmin(admin.ModelAdmin):
     search_fields = ["nguoi_dung__username", "bai_review__tieu_de"]
 
 
+@admin.register(LuotThichBinhLuan)
+class LuotThichBinhLuanAdmin(admin.ModelAdmin):
+    list_display = ["nguoi_dung", "binh_luan", "ngay_tao"]
+    search_fields = ["nguoi_dung__username", "binh_luan__noi_dung"]
+
+
 @admin.register(QuanYeuThich)
 class QuanYeuThichAdmin(admin.ModelAdmin):
     list_display = ["nguoi_dung", "nha_hang", "ngay_tao"]
     search_fields = ["nguoi_dung__username", "nha_hang__ten_quan"]
+
+
+@admin.register(BaiReviewYeuThich)
+class BaiReviewYeuThichAdmin(admin.ModelAdmin):
+    list_display = ["nguoi_dung", "bai_review", "ngay_tao"]
+    search_fields = ["nguoi_dung__username", "bai_review__tieu_de"]
 
 
 @admin.register(TheoDoi)

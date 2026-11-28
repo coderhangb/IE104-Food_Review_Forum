@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from .models import (
     BaiReview,
+    BaiReviewYeuThich,
     BaoCao,
     BinhLuan,
     ChamDiem,
@@ -355,10 +356,41 @@ class BinhLuanSerializer(serializers.ModelSerializer):
         read_only=True,
     )
     avatar_nguoi_dung = serializers.SerializerMethodField()
+    da_thich = serializers.SerializerMethodField()
+    ten_nguoi_tra_loi = serializers.SerializerMethodField()
+    ho_ten_nguoi_tra_loi = serializers.SerializerMethodField()
 
     def get_avatar_nguoi_dung(self, obj):
         anh = obj.nguoi_dung.anh_dai_dien
         return anh.url if anh else None
+
+    def get_da_thich(self, obj):
+        request = self.context.get("request")
+        if not request or not request.user.is_authenticated:
+            return False
+        return any(
+            luot.nguoi_dung_id == request.user.id
+            for luot in obj.danh_sach_luot_thich.all()
+        )
+
+    def get_ten_nguoi_tra_loi(self, obj):
+        return obj.tra_loi.nguoi_dung.username if obj.tra_loi_id else None
+
+    def get_ho_ten_nguoi_tra_loi(self, obj):
+        return obj.tra_loi.nguoi_dung.ho_ten if obj.tra_loi_id else None
+
+    def validate(self, attrs):
+        bai_review = attrs.get("bai_review") or getattr(
+            self.instance, "bai_review", None
+        )
+        tra_loi = attrs.get("tra_loi")
+
+        if tra_loi and bai_review and tra_loi.bai_review_id != bai_review.pk:
+            raise serializers.ValidationError(
+                {"tra_loi": "Chỉ được trả lời bình luận thuộc cùng bài review."}
+            )
+
+        return attrs
 
     class Meta:
         model = BinhLuan
@@ -369,8 +401,12 @@ class BinhLuanSerializer(serializers.ModelSerializer):
             "ten_nguoi_dung",
             "ho_ten_nguoi_dung",
             "avatar_nguoi_dung",
+            "tra_loi",
+            "ten_nguoi_tra_loi",
+            "ho_ten_nguoi_tra_loi",
             "noi_dung",
             "luot_thich",
+            "da_thich",
             "ngay_tao",
         ]
         read_only_fields = [
@@ -458,6 +494,49 @@ class QuanYeuThichSerializer(serializers.ModelSerializer):
             }
 
         return du_lieu
+
+
+class BaiReviewYeuThichSerializer(serializers.ModelSerializer):
+
+    bai_review_chi_tiet = BaiReviewSerializer(
+        source="bai_review",
+        read_only=True,
+    )
+
+    def validate(self, attrs):
+        request = self.context.get("request")
+        bai_review = attrs.get("bai_review")
+
+        if (
+            request
+            and request.user.is_authenticated
+            and bai_review
+            and BaiReviewYeuThich.objects.filter(
+                nguoi_dung=request.user,
+                bai_review=bai_review,
+            ).exists()
+        ):
+            raise serializers.ValidationError(
+                {"bai_review": "Bạn đã lưu bài viết này rồi."}
+            )
+
+        return attrs
+
+    class Meta:
+        model = BaiReviewYeuThich
+        fields = [
+            "id",
+            "nguoi_dung",
+            "bai_review",
+            "bai_review_chi_tiet",
+            "ngay_tao",
+        ]
+        read_only_fields = [
+            "id",
+            "nguoi_dung",
+            "bai_review_chi_tiet",
+            "ngay_tao",
+        ]
 
 
 class TheoDoiSerializer(serializers.ModelSerializer):
