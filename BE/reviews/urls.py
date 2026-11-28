@@ -1,0 +1,27 @@
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
+
+from . import views
+
+router = DefaultRouter()
+
+router.register("nguoi-dung", views.NguoiDungViewSet, basename="nguoi-dung")
+router.register("nha-hang", views.NhaHangViewSet, basename="nha-hang")
+router.register("the-mon-an", views.TheMonAnViewSet, basename="the-mon-an")
+router.register("bai-review", views.BaiReviewViewSet, basename="bai-review")
+router.register("cham-diem", views.ChamDiemViewSet, basename="cham-diem")
+router.register("hinh-anh", views.HinhAnhViewSet, basename="hinh-anh")
+router.register("binh-luan", views.BinhLuanViewSet, basename="binh-luan")
+router.register("luot-thich", views.LuotThichViewSet, basename="luot-thich")
+router.register("quan-yeu-thich", views.QuanYeuThichViewSet, basename="quan-yeu-thich")
+router.register("theo-doi", views.TheoDoiViewSet, basename="theo-doi")
+
+urlpatterns = [
+    path("csrf/", views.CsrfView.as_view(), name="csrf"),
+    path("dang-ky/", views.DangKyView.as_view(), name="dang-ky"),
+    path("dang-nhap/", views.DangNhapView.as_view(), name="dang-nhap"),
+    path("dang-xuat/", views.DangXuatView.as_view(), name="dang-xuat"),
+    path("ho-so/", views.HoSoView.as_view(), name="ho-so"),
+    path("", include(router.urls)),
+    path("tong-quan/", views.TongQuanView.as_view(), name="tong-quan"),
+]
