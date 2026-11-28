@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
 import HomePage from "./pages/HomePage/HomePage";
 import NotFoundPage from "./pages/NotFoundPage/NotFoundPage";
 import ProfilePage from "./pages/ProfilePage/ProfilePage";
 import ReviewDetailPage from "./pages/ReviewDetailPage/ReviewDetailPage";
 import CreatePostPage from "./pages/CreatePostPage/CreatePostPage";
 import FeedPage from "./pages/FeedPage/FeedPage";
-
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -34,6 +34,7 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
+      <Footer />
     </BrowserRouter>
   );
 }

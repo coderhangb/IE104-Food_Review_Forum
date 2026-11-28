@@ -23,6 +23,7 @@ from rest_framework.views import APIView
 
 from .models import (
     BaiReview,
+    BaoCao,
     BinhLuan,
     ChamDiem,
     HinhAnh,
@@ -35,6 +36,7 @@ from .models import (
 )
 from .serializers import (
     BaiReviewSerializer,
+    BaoCaoSerializer,
     BinhLuanSerializer,
     ChamDiemSerializer,
     HinhAnhSerializer,
@@ -182,8 +184,31 @@ class BaiReviewViewSet(viewsets.ModelViewSet):
     def duyet(self, request, pk=None):
         bai = self.get_object()
         bai.trang_thai = BaiReview.TrangThai.DA_DANG
-        bai.save(update_fields=["trang_thai"])
+        bai.ly_do_tu_choi = ""
+        bai.save(update_fields=["trang_thai", "ly_do_tu_choi"])
         return Response({"trang_thai": bai.trang_thai})
+
+    @action(
+        detail=True,
+        methods=["post"],
+        permission_classes=[LaQuanTriVien],
+    )
+    def tu_choi(self, request, pk=None):
+        bai = self.get_object()
+        ly_do = (request.data.get("ly_do_tu_choi") or "").strip()
+
+        bai.trang_thai = BaiReview.TrangThai.BI_TU_CHOI
+        bai.ly_do_tu_choi = ly_do or (
+            "Bài viết chưa phù hợp với tiêu chuẩn cộng đồng Măm Măm."
+        )
+        bai.save(update_fields=["trang_thai", "ly_do_tu_choi"])
+
+        return Response(
+            {
+                "trang_thai": bai.trang_thai,
+                "ly_do_tu_choi": bai.ly_do_tu_choi,
+            }
+        )
 
 
 class ChamDiemViewSet(viewsets.ModelViewSet):
@@ -350,6 +375,31 @@ class TheoDoiViewSet(viewsets.ModelViewSet):
         serializer.save(nguoi_theo_doi=self.request.user)
 
 
+class BaoCaoViewSet(viewsets.ModelViewSet):
+
+    queryset = BaoCao.objects.select_related("nguoi_dung", "bai_review")
+    serializer_class = BaoCaoSerializer
+
+    def get_permissions(self):
+        if self.request.method in SAFE_METHODS or self.action == "create":
+            return [IsAuthenticated()]
+        return [LaQuanTriVien()]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+
+        if la_quan_tri(self.request.user):
+            return queryset
+
+        return queryset.filter(nguoi_dung=self.request.user)
+
+    def perform_create(self, serializer):
+        serializer.save(
+            nguoi_dung=self.request.user,
+            trang_thai=BaoCao.TrangThai.MOI,
+        )
+
+
 class TongQuanView(APIView):
 
     permission_classes = [LaQuanTriVien]
@@ -366,6 +416,7 @@ class TongQuanView(APIView):
             "luot_thich": LuotThich.objects.count(),
             "quan_yeu_thich": QuanYeuThich.objects.count(),
             "theo_doi": TheoDoi.objects.count(),
+            "bao_cao": BaoCao.objects.count(),
         }
 
         return Response(

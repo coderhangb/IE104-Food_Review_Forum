@@ -15,6 +15,7 @@ router.register("binh-luan", views.BinhLuanViewSet, basename="binh-luan")
 router.register("luot-thich", views.LuotThichViewSet, basename="luot-thich")
 router.register("quan-yeu-thich", views.QuanYeuThichViewSet, basename="quan-yeu-thich")
 router.register("theo-doi", views.TheoDoiViewSet, basename="theo-doi")
+router.register("bao-cao", views.BaoCaoViewSet, basename="bao-cao")
 
 urlpatterns = [
     path("csrf/", views.CsrfView.as_view(), name="csrf"),

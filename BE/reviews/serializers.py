@@ -4,6 +4,7 @@ from rest_framework import serializers
 
 from .models import (
     BaiReview,
+    BaoCao,
     BinhLuan,
     ChamDiem,
     HinhAnh,
@@ -192,6 +193,10 @@ class BaiReviewSerializer(serializers.ModelSerializer):
         source="nguoi_dung.username",
         read_only=True,
     )
+    ho_ten_nguoi_dung = serializers.CharField(
+        source="nguoi_dung.ho_ten",
+        read_only=True,
+    )
     avatar_nguoi_dung = serializers.SerializerMethodField()
     tieu_su_nguoi_dung = serializers.CharField(
         source="nguoi_dung.tieu_su",
@@ -296,6 +301,7 @@ class BaiReviewSerializer(serializers.ModelSerializer):
             "id",
             "nguoi_dung",
             "ten_nguoi_dung",
+            "ho_ten_nguoi_dung",
             "avatar_nguoi_dung",
             "tieu_su_nguoi_dung",
             "nha_hang",
@@ -314,6 +320,7 @@ class BaiReviewSerializer(serializers.ModelSerializer):
             "diem_trung_binh",
             "trang_thai",
             "trang_thai_hien_thi",
+            "ly_do_tu_choi",
             "luot_thich",
             "da_thich",
             "so_binh_luan",
@@ -330,6 +337,7 @@ class BaiReviewSerializer(serializers.ModelSerializer):
             "id",
             "nguoi_dung",
             "trang_thai",
+            "ly_do_tu_choi",
             "diem_trung_binh",
             "luot_thich",
             "ngay_tao",
@@ -340,6 +348,10 @@ class BaiReviewSerializer(serializers.ModelSerializer):
 class BinhLuanSerializer(serializers.ModelSerializer):
     ten_nguoi_dung = serializers.CharField(
         source="nguoi_dung.username",
+        read_only=True,
+    )
+    ho_ten_nguoi_dung = serializers.CharField(
+        source="nguoi_dung.ho_ten",
         read_only=True,
     )
     avatar_nguoi_dung = serializers.SerializerMethodField()
@@ -355,6 +367,7 @@ class BinhLuanSerializer(serializers.ModelSerializer):
             "bai_review",
             "nguoi_dung",
             "ten_nguoi_dung",
+            "ho_ten_nguoi_dung",
             "avatar_nguoi_dung",
             "noi_dung",
             "luot_thich",
@@ -435,6 +448,7 @@ class QuanYeuThichSerializer(serializers.ModelSerializer):
                 "so_binh_luan": bai.binh_luan.count(),
                 "ngay_tao": bai.ngay_tao,
                 "ten_nguoi_dung": bai.nguoi_dung.username,
+                "ho_ten_nguoi_dung": bai.nguoi_dung.ho_ten,
                 "avatar_nguoi_dung": (
                     bai.nguoi_dung.anh_dai_dien.url
                     if bai.nguoi_dung.anh_dai_dien
@@ -463,6 +477,79 @@ class TheoDoiSerializer(serializers.ModelSerializer):
 
         if nguoi_duoc and nguoi_duoc.pk == nguoi_theo_doi.pk:
             raise serializers.ValidationError("Bạn không thể tự theo dõi chính mình.")
+        return attrs
+
+
+class BaoCaoSerializer(serializers.ModelSerializer):
+
+    ten_nguoi_dung = serializers.CharField(
+        source="nguoi_dung.username",
+        read_only=True,
+    )
+    ten_bai_review = serializers.CharField(
+        source="bai_review.tieu_de",
+        read_only=True,
+    )
+    loai_hien_thi = serializers.CharField(
+        source="get_loai_display",
+        read_only=True,
+    )
+    trang_thai_hien_thi = serializers.CharField(
+        source="get_trang_thai_display",
+        read_only=True,
+    )
+
+    class Meta:
+        model = BaoCao
+        fields = [
+            "id",
+            "nguoi_dung",
+            "ten_nguoi_dung",
+            "bai_review",
+            "ten_bai_review",
+            "loai",
+            "loai_hien_thi",
+            "noi_dung",
+            "trang_thai",
+            "trang_thai_hien_thi",
+            "phan_hoi",
+            "ngay_tao",
+            "ngay_cap_nhat",
+        ]
+        read_only_fields = [
+            "id",
+            "nguoi_dung",
+            "ten_nguoi_dung",
+            "ten_bai_review",
+            "loai_hien_thi",
+            "trang_thai_hien_thi",
+            "ngay_tao",
+            "ngay_cap_nhat",
+        ]
+
+    def validate_noi_dung(self, gia_tri):
+        if len(gia_tri.strip()) < 10:
+            raise serializers.ValidationError(
+                "Vui lòng mô tả chi tiết hơn (ít nhất 10 ký tự)."
+            )
+        return gia_tri.strip()
+
+    def validate(self, attrs):
+        request = self.context.get("request")
+        bai_review = attrs.get("bai_review")
+
+        if request and bai_review and request.user.is_authenticated:
+            da_gui = BaoCao.objects.filter(
+                nguoi_dung=request.user,
+                bai_review=bai_review,
+                trang_thai=BaoCao.TrangThai.MOI,
+            ).exists()
+
+            if da_gui:
+                raise serializers.ValidationError(
+                    "Bạn đã gửi báo cáo cho bài viết này và đang chờ xử lý."
+                )
+
         return attrs
 
 
