@@ -13,8 +13,6 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import styles from "./AuthCard.module.css";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 export default function RegisterForm({ onSuccess }) {
   const { register } = useAuth();
 
@@ -33,9 +31,7 @@ export default function RegisterForm({ onSuccess }) {
     if (username.trim().length < 3) {
       return "Tên đăng nhập cần ít nhất 3 ký tự.";
     }
-    if (email.trim() && !EMAIL_RE.test(email.trim())) {
-      return "Email chưa đúng định dạng.";
-    }
+    if (!email.trim()) return "Vui lòng nhập email.";
     if (matKhau.length < 6) return "Mật khẩu cần ít nhất 6 ký tự.";
     if (matKhau !== matKhau2) return "Mật khẩu nhập lại không khớp.";
     return "";
@@ -90,39 +86,39 @@ export default function RegisterForm({ onSuccess }) {
           </span>
         </div>
 
-      <div className={styles.field}>
-        <label htmlFor="register-name">Biệt danh</label>
-        <span className={styles.inputWrap}>
-          <UserRound size={16} className={styles.inputIcon} aria-hidden="true" />
-          <input
-            id="register-name"
-            name="ho_ten"
-            type="text"
-            autoComplete="name"
-            placeholder="Nickname"
-            value={hoTen}
-            onChange={(event) => setHoTen(event.target.value)}
-            disabled={dangGui}
-          />
-        </span>
-      </div>
-
         <div className={styles.field}>
-          <label htmlFor="register-email">Email</label>
+          <label htmlFor="register-name">Biệt danh</label>
           <span className={styles.inputWrap}>
-            <Mail size={16} className={styles.inputIcon} aria-hidden="true" />
+            <UserRound size={16} className={styles.inputIcon} aria-hidden="true" />
             <input
-              id="register-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="ban@email.vn"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              id="register-name"
+              name="ho_ten"
+              type="text"
+              autoComplete="name"
+              placeholder="Nickname"
+              value={hoTen}
+              onChange={(event) => setHoTen(event.target.value)}
               disabled={dangGui}
             />
           </span>
         </div>
+      </div>
+
+      <div className={styles.field}>
+        <label htmlFor="register-email">Email</label>
+        <span className={styles.inputWrap}>
+          <Mail size={16} className={styles.inputIcon} aria-hidden="true" />
+          <input
+            id="register-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            placeholder="ban@email.vn"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            disabled={dangGui}
+          />
+        </span>
       </div>
 
       <div className={styles.fieldRow}>
