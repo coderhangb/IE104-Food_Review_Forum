@@ -2,6 +2,21 @@
   padding: 22px 0 12px;
 }
 
+.editLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 55vh;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.editLoading svg {
+  color: var(--color-primary);
+}
+
 .backLink {
   display: inline-flex;
   align-items: center;
@@ -150,7 +165,7 @@
   font-weight: 600;
 }
 
-.field > label > span[aria-hidden='true'] {
+.field > label > span[aria-hidden="true"] {
   color: var(--color-primary);
 }
 
@@ -202,8 +217,8 @@
   box-shadow: 0 0 0 3px rgba(226, 88, 34, 0.09);
 }
 
-.field input[aria-invalid='true'],
-.field textarea[aria-invalid='true'] {
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
   border-color: #e3a49b;
   background: #fff8f7;
 }
@@ -611,8 +626,9 @@
   margin-bottom: 9px;
   padding: 0 3px;
   color: var(--color-muted);
+  font-family: var(--font-label);
   font-size: 0.61rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
@@ -627,7 +643,7 @@
 }
 
 .liveDot::before {
-  content: '';
+  content: "";
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -705,8 +721,9 @@
   align-items: center;
   gap: 4px;
   color: var(--color-primary-dark);
+  font-family: var(--font-label);
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -820,7 +837,7 @@
 }
 
 .tipCard li::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 7px;
   left: 1px;
@@ -948,5 +965,389 @@
 
   .hoursRow {
     flex-wrap: wrap;
+  }
+}
+
+.modeSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 15px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  background: #f5e9df;
+}
+
+.modeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  color: var(--color-ink-soft);
+  font-size: 0.73rem;
+  font-weight: 700;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.modeButton:hover {
+  color: var(--color-primary-dark);
+}
+
+.modeButtonActive {
+  background: #fff;
+  color: var(--color-primary-dark);
+  box-shadow: 0 4px 12px -6px rgba(71, 45, 29, 0.45);
+}
+
+.restaurantSearch {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fffaf6;
+}
+
+.restaurantSearch svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.restaurantSearch input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.searchResults {
+  display: grid;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 5px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.searchResult {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background-color 140ms ease;
+}
+
+.searchResult:hover {
+  background: var(--color-primary-soft);
+}
+
+.resultIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.searchResult > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.searchResult strong {
+  overflow: hidden;
+  font-size: 0.77rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchResult small {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.63rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchEmpty {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 10px;
+  background: #fffaf6;
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.selectedRestaurant {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--color-primary-mist);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fff6ee, #fffbf7);
+}
+
+.selectedIcon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.selectedInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.selectedInfo strong {
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectedInfo span {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.changeButton {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 5px 10px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--color-ink-soft);
+  font-size: 0.64rem;
+  font-weight: 600;
+}
+
+.changeButton:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.videoInputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #fffaf6;
+}
+
+.videoInputRow svg {
+  flex-shrink: 0;
+  color: var(--color-primary);
+}
+
+.videoInputRow input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  outline: none;
+}
+
+.videoInputRow:focus-within {
+  border-color: var(--color-primary);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(226, 88, 34, 0.09);
+}
+
+.videoPreview {
+  position: relative;
+  margin-top: 9px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #241812;
+  aspect-ratio: 16 / 9;
+}
+
+.videoPreview iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videoProvider {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(35, 24, 18, 0.66);
+  color: #fff;
+  font-size: 0.56rem;
+  font-weight: 600;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.tagInputRow {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tagInputRow input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: #fffaf6;
+  font-size: 0.73rem;
+  outline: none;
+}
+
+.tagInputRow input:focus {
+  border-color: var(--color-primary);
+  background: #fff;
+}
+
+.addTagButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-primary-mist);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.addTagButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.addTagButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.progress {
+  padding: 8px 4px 0;
+  color: var(--color-primary-dark);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.liveAvatarFallback {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f07a3e, #c94513);
+  color: #fff;
+  font-size: 0.52rem;
+  font-weight: 700;
+}
+
+.previewVideo {
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: rgba(255, 253, 251, 0.8);
+}
+
+.previewVideoLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-primary-dark);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.previewVideoFrame {
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #241812;
+  aspect-ratio: 16 / 9;
+}
+
+.previewVideoFrame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.spin {
+  animation: quay 900ms linear infinite;
+}
+
+@keyframes quay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.dropzone,
+.addTile {
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .selectedRestaurant {
+    flex-wrap: wrap;
+  }
+
+  .changeButton {
+    margin-left: 0;
+  }
+
+  .tagInputRow {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
