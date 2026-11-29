@@ -1,10 +1,3 @@
-/**
- * Nhận diện link video phổ biến và chuyển sang URL nhúng iframe.
- *
- * Hỗ trợ: YouTube (watch / youtu.be / shorts / live / embed),
- *        TikTok (@user/video/ID, embed/v2/ID), Vimeo (vimeo.com/ID).
- */
-
 const ID_YOUTUBE = /^[A-Za-z0-9_-]{6,}$/;
 
 function themGiaoThuc(url) {
@@ -71,20 +64,6 @@ export function parseVideoLink(url) {
       };
     }
   }
-
-  // ----- Vimeo -----
-  if (host === "vimeo.com" || host.endsWith(".vimeo.com")) {
-    const match = path.match(/(?:video\/)?(\d{5,})/);
-    if (match) {
-      return {
-        provider: "Vimeo",
-        id: match[1],
-        embedUrl: `https://player.vimeo.com/video/${match[1]}`,
-        watchUrl: `https://vimeo.com/${match[1]}`,
-      };
-    }
-  }
-
   return null;
 }
 

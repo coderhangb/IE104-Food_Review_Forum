@@ -18,7 +18,7 @@ export function baiReviewToCard(review) {
     price: review.khoang_gia,
     rating: diem,
     tags: (review.danh_sach_the || []).map((the) => the.ten_the),
-    // Ưu tiên họ tên (sửa được ở trang cá nhân), chưa đặt thì dùng username.
+
     author: displayName(review.ho_ten_nguoi_dung, review.ten_nguoi_dung),
     avatar: review.avatar_nguoi_dung,
     time: formatRelativeTime(review.ngay_tao),
@@ -26,7 +26,7 @@ export function baiReviewToCard(review) {
     comments: review.so_binh_luan || 0,
     isHot: diem >= 4.5 || luotThich >= 3,
     videoUrl: review.video_url || null,
-    // Trạng thái kiểm duyệt: dùng cho mục "Đang được duyệt" ở trang cá nhân.
+
     status: review.trang_thai || 'da_dang',
     statusLabel: review.trang_thai_hien_thi || 'Đã đăng',
     rejectReason: review.ly_do_tu_choi || '',
@@ -40,7 +40,6 @@ export function baiReviewYeuThichToCard(muc) {
   return {
     ...baiReviewToCard(bai),
     saved: true,
-    // Giữ ID bản ghi bookmark để bỏ lưu đúng bản ghi.
     bookmarkId: muc.id,
   };
 }

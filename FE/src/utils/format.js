@@ -1,5 +1,3 @@
-/* Các hàm định dạng dùng chung cho giao diện tiếng Việt. */
-
 export const LOAI_AM_THUC = {
   mon_viet: "Món Việt",
   mon_nuoc: "Món nước",
@@ -80,10 +78,6 @@ export function initials(name) {
   return `${words[0][0]}${words[words.length - 1][0]}`.toUpperCase();
 }
 
-/**
- * Tên hiển thị: ưu tiên họ tên (người dùng sửa được ở trang cá nhân),
- * chưa đặt họ tên thì quay về username.
- */
 export function displayName(hoTen, username) {
   return String(hoTen || "").trim() || username || "";
 }
