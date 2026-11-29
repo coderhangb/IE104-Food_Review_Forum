@@ -50,11 +50,20 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  align-items: center;
   gap: 42px;
   padding-top: 58px;
   padding-bottom: 46px;
+}
+
+.rightColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-self: end;
+  width: 100%;
+  max-width: 420px;
 }
 
 .content {
@@ -71,6 +80,7 @@
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.08);
   color: #ffd7bb;
+  font-family: var(--font-label);
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -174,6 +184,7 @@
 
 .stats dt {
   color: rgba(255, 248, 242, 0.55);
+  font-family: var(--font-label);
   font-size: 0.57rem;
   font-weight: 700;
   letter-spacing: 0.09em;
@@ -191,8 +202,7 @@
 
 .featuredCard {
   width: 100%;
-  max-width: 340px;
-  justify-self: end;
+  max-width: none;
   padding: 21px;
   border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 26px;
@@ -208,6 +218,7 @@
   align-items: center;
   gap: 5px;
   color: var(--color-primary-dark);
+  font-family: var(--font-label);
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -250,6 +261,19 @@
   font-size: 0.9rem;
   font-style: italic;
   line-height: 1.55;
+}
+
+.featuredTitle {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.featuredMeta {
+  margin-top: 9px;
+  color: var(--color-muted);
+  font-size: 0.6rem;
 }
 
 .cardFooter {
@@ -305,19 +329,7 @@
   text-decoration: underline;
 }
 
-.sideNote {
-  position: absolute;
-  right: 22px;
-  top: 50%;
-  z-index: 2;
-  color: rgba(255, 255, 255, 0.45);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  transform: translateY(-50%) rotate(90deg);
-  transform-origin: center;
-}
+/* Ghi chú khu vực: nằm trong luồng nội dung để không đè lên thẻ bên phải. */
 
 @media (max-width: 1060px) {
   .hero {
@@ -336,13 +348,9 @@
     padding-bottom: 0;
   }
 
-  .featuredCard {
-    max-width: 430px;
+  .rightColumn {
+    max-width: 460px;
     justify-self: start;
-  }
-
-  .sideNote {
-    display: none;
   }
 }
 

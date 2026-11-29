@@ -1,13 +1,33 @@
 import { Link } from 'react-router-dom';
-import { Bookmark, Flame, Heart, MapPin, MessageCircle } from 'lucide-react';
+import {
+  Bookmark,
+  BookmarkCheck,
+  Flame,
+  Heart,
+  Loader2,
+  MapPin,
+  MessageCircle,
+  Play,
+  UtensilsCrossed,
+} from 'lucide-react';
 import RatingStars from '../RatingStars/RatingStars';
+import { initials } from '../../utils/format';
 import styles from './ReviewCard.module.css';
 
 /**
  * Card món ăn dùng chung cho Feed và Profile.
+ * Dữ liệu có thể đến từ API (xem utils/adapters.js).
+ *
+ * Nút lưu quán chỉ hiện khi:
+ * - thẻ đã được truyền `onToggleSave`, và
+ * - quán đã được lưu (`saved`) hoặc thẻ cho phép hiện nút lưu (`allowSave`).
+ *
+ * Ở Feed, `allowSave = false` nên thẻ chưa lưu không có nút; người dùng lưu quán
+ * ở trang chi tiết bài viết, khi quay lại Feed thẻ đó hiện nút "bỏ lưu".
  */
-
 export default function ReviewCard({
+  id,
+  to,
   image,
   alt,
   cuisine,
@@ -16,28 +36,59 @@ export default function ReviewCard({
   restaurant,
   area,
   price,
-  rating,
+  rating = 0,
   tags = [],
   author,
   avatar,
   time,
-  likes,
-  comments,
+  likes = 0,
+  comments = 0,
   isHot = false,
+  videoUrl,
+  saved = false,
+  saveLoading = false,
+  allowSave = true,
+  onToggleSave,
 }) {
+  const href = to || (id ? `/review/${id}` : '/feed');
+  const diem = Number(rating) || 0;
+  const hienNutLuu = Boolean(onToggleSave) && (saved || allowSave);
+
   return (
     <article className={styles.card}>
-      <Link
-        to="/review"
-        className={styles.link}
-        aria-label={`Xem review: ${title}`}
-      >
+      {hienNutLuu && (
+        <button
+          type="button"
+          className={`${styles.saveButton} ${saved ? styles.saveButtonActive : ''}`}
+          onClick={onToggleSave}
+          disabled={saveLoading}
+          aria-pressed={saved}
+          aria-label={saved ? `Bỏ lưu bài: ${title}` : `Lưu bài: ${title}`}
+          title={saved ? 'Bỏ lưu bài viết' : 'Lưu bài viết'}
+        >
+          {saveLoading ? (
+            <Loader2 size={15} className={styles.spin} aria-hidden="true" />
+          ) : saved ? (
+            <BookmarkCheck size={16} aria-hidden="true" />
+          ) : (
+            <Bookmark size={16} aria-hidden="true" />
+          )}
+        </button>
+      )}
+
+      <Link to={href} className={styles.link} aria-label={`Xem review: ${title}`}>
         <div className={styles.media}>
-          <img
-            src={image}
-            alt={alt || `Món ăn tại ${restaurant}`}
-            loading="lazy"
-          />
+          {image ? (
+            <img
+              src={image}
+              alt={alt || `Món ăn tại ${restaurant || 'quán ăn'}`}
+              loading="lazy"
+            />
+          ) : (
+            <span className={styles.mediaFallback} aria-hidden="true">
+              <UtensilsCrossed size={34} />
+            </span>
+          )}
           <span className={styles.mediaOverlay} aria-hidden="true" />
 
           <span className={styles.badgeGroup}>
@@ -47,42 +98,55 @@ export default function ReviewCard({
                 Hot
               </span>
             )}
-            <span className={styles.badge}>{cuisine}</span>
+            {cuisine && <span className={styles.badge}>{cuisine}</span>}
           </span>
 
-          <span className={styles.bookmark} aria-hidden="true">
-            <Bookmark size={16} />
-          </span>
+          {videoUrl && (
+            <span className={styles.videoBadge}>
+              <Play size={11} fill="currentColor" aria-hidden="true" />
+              Video
+            </span>
+          )}
 
           {price && <span className={styles.price}>{price}</span>}
         </div>
 
         <div className={styles.body}>
-          <span className={styles.location}>
-            <MapPin size={13} aria-hidden="true" />
-            {area}
-          </span>
+          {area && (
+            <span className={styles.location}>
+              <MapPin size={13} aria-hidden="true" />
+              {area}
+            </span>
+          )}
 
           <h2 className={styles.title}>{title}</h2>
-          <p className={styles.excerpt}>{excerpt}</p>
+          {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
 
-          <ul className={styles.tags} aria-label="Thẻ món ăn">
-            {tags.slice(0, 3).map((tag) => (
-              <li key={tag}>{tag}</li>
-            ))}
-          </ul>
+          {tags.length > 0 && (
+            <ul className={styles.tags} aria-label="Thẻ món ăn">
+              {tags.slice(0, 3).map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+          )}
 
           <div className={styles.ratingRow}>
-            <strong>{rating.toFixed(1)}</strong>
-            <RatingStars value={rating} size="sm" />
+            <strong>{diem.toFixed(1).replace('.', ',')}</strong>
+            <RatingStars value={diem} size="sm" />
             <span>{restaurant}</span>
           </div>
 
           <div className={styles.footer}>
             <span className={styles.author}>
-              <img src={avatar} alt="" width="28" height="28" loading="lazy" />
+              {avatar ? (
+                <img src={avatar} alt="" width="28" height="28" loading="lazy" />
+              ) : (
+                <span className={styles.avatarFallback} aria-hidden="true">
+                  {initials(author || 'Măm Măm')}
+                </span>
+              )}
               <span>
-                <strong>{author}</strong>
+                <strong>{author || 'Thành viên Măm Măm'}</strong>
                 <small>{time}</small>
               </span>
             </span>
