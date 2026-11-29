@@ -10,13 +10,8 @@ const TABS = [
   { id: "register", label: "Đăng ký", icon: UserPlus },
 ];
 
-/**
- * Thẻ đăng nhập / đăng ký dùng ở trang xác thực riêng (/dang-nhap, /dang-ky).
- *
- * - Tab đang chọn do URL quyết định (prop `tab`), bấm tab sẽ do component cha
- *   điều hướng để đường dẫn luôn khớp với biểu mẫu đang hiển thị.
- * - Đăng nhập/đăng ký xong sẽ chuyển tới `nextPath` (trang người dùng định mở)
- *   hoặc về trang chủ.
+/*
+Thẻ đăng nhập / đăng ký dùng ở trang xác thực riêng (/dang-nhap, /dang-ky).
  */
 export default function AuthCard({ tab = "login", nextPath = "", onTabChange }) {
   const navigate = useNavigate();

@@ -329,8 +329,6 @@
   text-decoration: underline;
 }
 
-/* Ghi chú khu vực: nằm trong luồng nội dung để không đè lên thẻ bên phải. */
-
 @media (max-width: 1060px) {
   .hero {
     min-height: calc(100svh - 126px);

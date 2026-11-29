@@ -9,13 +9,6 @@ const DUONG_DAN_THEO_TAB = {
   register: "/dang-ky",
 };
 
-/**
- * Trang xác thực riêng (tách khỏi trang chủ).
- *
- * - /dang-nhap: biểu mẫu đăng nhập.
- * - /dang-ky: biểu mẫu đăng ký.
- * - ?next=...: đường dẫn sẽ mở sau khi đăng nhập thành công.
- */
 export default function AuthPage() {
   const { pathname } = useLocation();
   const navigate = useNavigate();

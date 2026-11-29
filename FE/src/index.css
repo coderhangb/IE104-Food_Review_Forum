@@ -18,11 +18,7 @@
   --color-danger: #c0392b;
 
   --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
-  /* Serif hiển thị: Source Serif 4 có đủ bộ dấu tiếng Việt ở cả dạng thường và
-     in nghiêng (Lora trước đây bị lỗi dấu ở một số chữ như "bữa ăn"). */
   --font-display: "Source Serif 4", "Noto Serif", Georgia, "Times New Roman", serif;
-  /* Nhãn chữ in hoa (eyebrow, kicker, nhãn thống kê): Be Vietnam Pro không hợp
-     với chữ toàn hoa có dấu nên dùng Inter cho các nhãn này. */
   --font-label: "Inter", "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
 
   --radius-xs: 8px;
@@ -162,7 +158,6 @@ ol {
   scroll-margin-top: calc(var(--header-height) + 24px);
 }
 
-/* Màn hình chờ trong lúc kiểm tra phiên đăng nhập (App.jsx). */
 .boot-screen {
   display: flex;
   flex-direction: column;

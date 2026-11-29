@@ -32,7 +32,6 @@ function ScrollToTop() {
   return null;
 }
 
-/** Màn hình chờ trong lúc kiểm tra phiên đăng nhập đã lưu. */
 function BootScreen() {
   return (
     <div className="boot-screen" role="status" aria-live="polite">
@@ -42,7 +41,6 @@ function BootScreen() {
   );
 }
 
-/** Khung chung của các trang công khai: header + nội dung trang. */
 function MainLayout() {
   return (
     <>
@@ -58,12 +56,10 @@ function MainLayout() {
 function AppRoutes() {
   const { dangKhoiTao } = useAuth();
 
-  // Chưa biết người dùng đã có phiên hay chưa thì chưa điều hướng gì cả.
   if (dangKhoiTao) return <BootScreen />;
 
   return (
     <Routes>
-      {/* Trang xác thực riêng, chỉ dành cho khách chưa đăng nhập */}
       <Route
         path="/dang-nhap"
         element={
@@ -81,8 +77,6 @@ function AppRoutes() {
         }
       />
 
-      {/* Khách chưa đăng nhập vẫn xem được bài đã đăng; phần ghi dữ liệu
-          (đăng bài, trang cá nhân) mới yêu cầu đăng nhập. */}
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/feed" element={<FeedPage />} />

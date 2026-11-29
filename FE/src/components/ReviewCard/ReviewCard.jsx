@@ -15,15 +15,7 @@ import { initials } from '../../utils/format';
 import styles from './ReviewCard.module.css';
 
 /**
- * Card món ăn dùng chung cho Feed và Profile.
- * Dữ liệu có thể đến từ API (xem utils/adapters.js).
- *
- * Nút lưu quán chỉ hiện khi:
- * - thẻ đã được truyền `onToggleSave`, và
- * - quán đã được lưu (`saved`) hoặc thẻ cho phép hiện nút lưu (`allowSave`).
- *
- * Ở Feed, `allowSave = false` nên thẻ chưa lưu không có nút; người dùng lưu quán
- * ở trang chi tiết bài viết, khi quay lại Feed thẻ đó hiện nút "bỏ lưu".
+ Card món ăn dùng chung cho Feed và Profile.
  */
 export default function ReviewCard({
   id,

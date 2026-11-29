@@ -16,22 +16,12 @@ const LOAI_BAO_CAO = [
 
 const SO_KY_TU_TOI_THIEU = 10;
 
-/**
- * Hộp thoại gửi báo cáo tới quản trị viên.
- *
- * - `baiReviewId` + `tieuDe`: báo cáo gắn với một bài review (tố cáo nội dung).
- * - Không truyền: báo lỗi chung (dùng ở Header).
- *
- * Biểu mẫu nằm trong <ReportForm /> để mỗi lần mở lại là một lần dựng mới,
- * nhờ vậy không cần reset state bằng effect.
- */
 export default function ReportModal({
   open,
   onClose,
   baiReviewId = null,
   tieuDe = "",
 }) {
-  // Đóng bằng phím Esc và khoá cuộn trang phía sau khi hộp thoại đang mở.
   useEffect(() => {
     if (!open) return undefined;
 
@@ -51,8 +41,6 @@ export default function ReportModal({
 
   if (!open) return null;
 
-  // Dựng hộp thoại trực tiếp trong <body> để không bị khung chứa của header
-  // (header có backdrop-filter) nhốt `position: fixed` vào thanh điều hướng.
   return createPortal(
     <div
       className={styles.backdrop}

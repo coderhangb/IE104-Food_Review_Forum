@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Star } from "lucide-react";
 import styles from "./StarPicker.module.css";
 
-/** Chọn điểm 1–5 sao cho một tiêu chí chấm điểm. */
 export default function StarPicker({
   value = 0,
   onChange,

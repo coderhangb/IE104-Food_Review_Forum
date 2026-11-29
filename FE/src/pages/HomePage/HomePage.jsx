@@ -24,8 +24,6 @@ export default function HomePage() {
     cities: null,
   });
 
-  // Bài review nổi bật (điểm cao nhất) + số liệu thật từ API.
-  // Chỉ tính bài đã duyệt: bài chờ duyệt / bị từ chối không lên trang chủ.
   useEffect(() => {
     let conHieuLuc = true;
 
