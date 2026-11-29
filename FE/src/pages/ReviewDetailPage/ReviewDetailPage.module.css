@@ -399,12 +399,16 @@
   font-size: 0.77rem;
 }
 
-.commentTop span {
+.replyBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
   padding: 2px 7px;
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-full);
-  background: var(--color-primary-soft);
-  color: var(--color-primary-dark);
-  font-size: 0.53rem;
+  background: #fff;
+  color: var(--color-muted);
+  font-size: 0.55rem;
   font-weight: 600;
 }
 
@@ -422,20 +426,235 @@
 
 .commentActions {
   display: flex;
-  gap: 3px;
-  margin-top: 4px;
-  padding-left: 3px;
+  align-items: center;
+  gap: 2px;
+  margin-top: 3px;
+  padding-left: 1px;
 }
 
-.commentActions span {
+.commentAction {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 7px;
-  border-radius: 7px;
+  padding: 4px 8px;
+  border-radius: 8px;
   color: var(--color-muted);
   font-size: 0.62rem;
   font-weight: 600;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.commentAction:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.commentAction:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.commentActionActive,
+.commentActionActive:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.commentActionActive svg {
+  color: var(--color-primary);
+}
+
+.commentActionDanger {
+  color: var(--color-danger);
+}
+
+.commentActionDanger:hover:not(:disabled) {
+  background: #fdecea;
+  color: var(--color-danger);
+}
+
+/* Sửa bình luận tại chỗ */
+.commentEditForm {
+  display: grid;
+  gap: 7px;
+  margin-top: 6px;
+}
+
+.commentEditForm textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.commentEditForm textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(226, 88, 34, 0.1);
+  outline: none;
+}
+
+.commentEditForm textarea:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.commentEditFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.commentEditFooter > span {
+  color: var(--color-muted);
+  font-size: 0.6rem;
+}
+
+.commentEditActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.commentCancelEdit {
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-full);
+  background: #fff;
+  color: var(--color-ink-soft);
+  font-size: 0.63rem;
+  font-weight: 600;
+}
+
+.commentCancelEdit:hover:not(:disabled) {
+  border-color: var(--color-line-strong);
+  background: #fffaf6;
+}
+
+.commentCancelEdit:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.commentSaveEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.commentSaveEdit:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.commentSaveEdit:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.commentBubble .commentEditError,
+.commentDeleteConfirm .commentEditError {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-danger);
+  font-size: 0.66rem;
+  line-height: 1.45;
+}
+
+/* Xác nhận xoá bình luận */
+.commentDeleteConfirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(192, 57, 43, 0.22);
+  border-radius: 10px;
+  background: #fdecea;
+  color: #a93226;
+  font-size: 0.67rem;
+}
+
+.commentDeleteConfirm > span {
+  font-weight: 600;
+}
+
+.commentDeleteActions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.commentDeleteButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: #fff;
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+
+.commentDeleteButton:hover:not(:disabled) {
+  background: #9d2d22;
+}
+
+.commentDeleteButton:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.commentDeleteConfirm .commentEditError {
+  flex-basis: 100%;
+}
+
+/* Nhánh bình luận: bình luận gốc + các câu trả lời thụt lề một cấp. */
+.commentThread {
+  display: grid;
+  gap: 13px;
+}
+
+.commentReplies {
+  display: grid;
+  gap: 13px;
+  margin-left: 50px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-line);
+}
+
+.commentReply .commentAvatar,
+.commentReply .commentAvatarFallback {
+  width: 32px;
+  height: 32px;
+  font-size: 0.56rem;
+}
+
+.commentReply .commentBubble {
+  border-radius: 4px 15px 15px 15px;
+  background: #fff;
 }
 
 .commentPrompt {
@@ -477,8 +696,9 @@
 .cardKicker {
   display: block;
   color: var(--color-primary);
+  font-family: var(--font-label);
   font-size: 0.58rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -593,8 +813,9 @@
 .infoLabel {
   display: block;
   color: var(--color-muted);
+  font-family: var(--font-label);
   font-size: 0.56rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -827,3 +1048,581 @@
     margin-left: 0;
   }
 }
+
+/* ================================================================== */
+/* BỔ SUNG CHO PHIÊN BẢN NỐI API                                      */
+/* ================================================================== */
+
+.statePage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 62vh;
+  padding: 40px 24px;
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+.statePage > svg {
+  color: var(--color-primary);
+}
+
+.statePage h1 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+
+.statePage p {
+  max-width: 460px;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.stateActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 4px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 17px;
+  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: linear-gradient(135deg, #ef7438, #d94a15);
+  color: #fff;
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-line-strong);
+  background: #fff;
+  color: var(--color-ink-soft);
+}
+
+.spin {
+  animation: quay 900ms linear infinite;
+}
+
+@keyframes quay {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.avatarFallback {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f07a3e, #c94513);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.statusNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 13px;
+  padding: 7px 11px;
+  border: 1px solid rgba(242, 166, 90, 0.45);
+  border-radius: 10px;
+  background: #fff8ec;
+  color: #9a6414;
+  font-size: 0.68rem;
+}
+
+/* Bài bị quản trị viên từ chối: nhấn mạnh lý do để tác giả sửa lại. */
+.statusRejected {
+  border-color: rgba(192, 57, 43, 0.28);
+  background: #fdecea;
+  color: #a93226;
+  line-height: 1.5;
+}
+
+.inlineError {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 11px;
+  border: 1px solid rgba(192, 57, 43, 0.22);
+  border-radius: 10px;
+  background: #fdecea;
+  color: #a93226;
+  font-size: 0.7rem;
+}
+
+.gallerySingle {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  height: 430px;
+}
+
+.gallerySingle .galleryMain {
+  grid-row: auto;
+}
+
+.galleryTwo {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+}
+
+.galleryTwo .galleryMain {
+  grid-row: auto;
+}
+
+.galleryEmpty {
+  position: relative;
+  height: 380px;
+  margin: 22px 0 25px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f0e2d7;
+}
+
+.galleryEmpty img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.actionButton {
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.actionButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.actionButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.helpfulButton {
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.helpfulButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+}
+
+.helpfulButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.helpfulActive {
+  border-color: var(--color-primary-mist);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* ----- Video ----- */
+
+.videoSection {
+  padding: 21px;
+  border: 1px solid var(--color-line);
+  border-radius: 27px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.videoHead {
+  margin-bottom: 13px;
+}
+
+.videoHead h2 {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.videoFrame {
+  overflow: hidden;
+  border-radius: 17px;
+  background: #241812;
+  aspect-ratio: 16 / 9;
+}
+
+.videoFrame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.videoLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--color-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+}
+
+.videoLink:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ----- Bình luận ----- */
+
+.commentLoading,
+.commentEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 12px;
+  background: #fffaf6;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.commentAvatarFallback {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f07a3e, #c94513);
+  color: #fff;
+  font-size: 0.64rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.replyBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border: 1px solid var(--color-primary-mist);
+  border-radius: 11px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.7rem;
+}
+
+.replyBanner span {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.replyBanner strong {
+  font-weight: 700;
+}
+
+.replyBanner button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--color-primary-dark);
+}
+
+.replyBanner button:hover {
+  background: rgba(226, 88, 34, 0.14);
+}
+
+.commentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px dashed var(--color-line);
+}
+
+.commentForm textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 14px;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.commentForm textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(226, 88, 34, 0.1);
+  outline: none;
+}
+
+.commentForm textarea.commentLockedInput {
+  background: #fffaf6;
+  color: var(--color-muted);
+  cursor: pointer;
+  resize: none;
+}
+
+.commentForm textarea.commentLockedInput:focus {
+  border-color: var(--color-line-strong);
+  box-shadow: none;
+}
+
+.commentFormFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.commentFormFooter > span {
+  color: var(--color-muted);
+  font-size: 0.62rem;
+}
+
+.commentSubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 17px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #ef7438, #d94a15);
+  color: #fff;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.commentSubmit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.commentError {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--color-danger);
+  font-size: 0.68rem;
+}
+
+.commentPrompt a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ----- Chấm điểm ----- */
+
+.ratingCard {
+  padding: 20px;
+  border: 1px solid var(--color-primary-mist);
+  border-radius: 23px;
+  background: linear-gradient(180deg, #fffaf4, #fff5ec);
+  box-shadow: var(--shadow-xs);
+}
+
+.ratingForm {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ratingItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ratingLabel {
+  color: var(--color-ink-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.ratingError,
+.ratingSuccess {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.ratingError {
+  color: var(--color-danger);
+}
+
+.ratingSuccess {
+  color: var(--color-success);
+}
+
+.ratingSubmit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  margin-top: 3px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, #ef7438, #d94a15);
+  color: #fff;
+  font-size: 0.73rem;
+  font-weight: 700;
+}
+
+.ratingSubmit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.ratedNote {
+  margin-top: 13px;
+  padding-top: 11px;
+  border-top: 1px dashed var(--color-line);
+  color: var(--color-success);
+  font-size: 0.67rem;
+  font-weight: 600;
+}
+
+.loginHint {
+  padding: 13px 15px;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: 14px;
+  background: #fffaf6;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.loginHint a {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.authorAvatarFallback {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f07a3e, #c94513);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.followButton {
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.followButton:hover:not(:disabled) {
+  background: var(--color-primary-soft);
+}
+
+.followButton:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.selfAuthorNote {
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .ratingCard,
+  .loginHint {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .videoSection {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  .galleryEmpty {
+    height: 240px;
+    margin: 18px 0 20px;
+  }
+
+  .gallerySingle {
+    height: 280px;
+  }
+}
+
+@media (max-width: 760px) {
+  .commentReplies {
+    margin-left: 16px;
+    padding-left: 10px;
+  }
+
+  .commentReply .commentAvatar,
+  .commentReply .commentAvatarFallback {
+    width: 30px;
+    height: 30px;
+  }
+}
+
